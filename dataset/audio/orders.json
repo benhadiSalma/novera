@@ -1,0 +1,307 @@
+[
+  {
+    "id": "C01",
+    "group": "standard_text",
+    "languages": [
+      "fr"
+    ],
+    "reference_date": "2026-12-05",
+    "text": "Bonjour, pour Atlas Food, il faut 15 kg de tomates et 10 kg de pommes de terre pour le 10 décembre 2026."
+  },
+  {
+    "id": "C02",
+    "group": "standard_text",
+    "languages": [
+      "nl"
+    ],
+    "reference_date": "2026-12-05",
+    "text": "Bestel bij Noord Vers 12 kg uien voor 11 december 2026."
+  },
+  {
+    "id": "C03",
+    "group": "standard_text",
+    "languages": [
+      "en"
+    ],
+    "reference_date": "2026-12-05",
+    "text": "Order 24 bottles of water from Metro Fresh for December 12, 2026."
+  },
+  {
+    "id": "C04",
+    "group": "standard_text",
+    "languages": [
+      "fr"
+    ],
+    "reference_date": "2026-12-05",
+    "text": "Chez Bel Marché, 3,5 kg de beurre pour le 13 décembre 2026. Livraison avant 10 h."
+  },
+  {
+    "id": "C05",
+    "group": "standard_text",
+    "languages": [
+      "nl"
+    ],
+    "reference_date": "2026-12-05",
+    "text": "Voor 14 december 2026: bij Haven Foods 8 liter melk en 2 kg kaas."
+  },
+  {
+    "id": "C06",
+    "group": "standard_text",
+    "languages": [
+      "en"
+    ],
+    "reference_date": "2026-12-05",
+    "text": "Please order 5 boxes of eggs from Urban Supply for December 15, 2026."
+  },
+  {
+    "id": "C07",
+    "group": "standard_text",
+    "languages": [
+      "fr"
+    ],
+    "reference_date": "2026-12-05",
+    "text": "Commande chez Atlas Food : 750 g de poivre noir pour le 16 décembre 2026."
+  },
+  {
+    "id": "C08",
+    "group": "standard_text",
+    "languages": [
+      "nl"
+    ],
+    "reference_date": "2026-12-05",
+    "text": "Bij Noord Vers 6 kg wortelen voor morgen."
+  },
+  {
+    "id": "C09",
+    "group": "standard_text",
+    "languages": [
+      "en"
+    ],
+    "reference_date": "2026-12-05",
+    "text": "Order rice from Metro Fresh for December 12, 2026."
+  },
+  {
+    "id": "C10",
+    "group": "standard_text",
+    "languages": [
+      "fr"
+    ],
+    "reference_date": "2026-12-05",
+    "text": "Chez Bel Marché, livraison le 12 ou le 14 décembre 2026, pas encore décidé, de 5 kg de farine."
+  },
+  {
+    "id": "C11",
+    "group": "mixed_text",
+    "languages": [
+      "fr",
+      "nl"
+    ],
+    "reference_date": "2026-12-05",
+    "text": "Chez Atlas Food, 4 kg de courgettes en 6 kg komkommers, levering 17 december 2026."
+  },
+  {
+    "id": "C12",
+    "group": "mixed_text",
+    "languages": [
+      "fr",
+      "es"
+    ],
+    "reference_date": "2026-12-05",
+    "text": "Chez Bel Marché, necesito 3 litros de aceite de oliva, livraison le 18 décembre 2026."
+  },
+  {
+    "id": "C13",
+    "group": "mixed_text",
+    "languages": [
+      "nl",
+      "ro"
+    ],
+    "reference_date": "2026-12-05",
+    "text": "Bij Noord Vers, avem nevoie de 7 kg de mere, levering op 19 december 2026."
+  },
+  {
+    "id": "C14",
+    "group": "mixed_text",
+    "languages": [
+      "fr",
+      "ar"
+    ],
+    "reference_date": "2026-12-05",
+    "text": "Chez Haven Foods, بغينا 5 كيلو ديال البطاطا, livraison le 20 décembre 2026."
+  },
+  {
+    "id": "C15",
+    "group": "mixed_text",
+    "languages": [
+      "en",
+      "es"
+    ],
+    "reference_date": "2026-12-05",
+    "text": "From Urban Supply, 2 cajas de limones and 4 kg of sugar, delivery December 21, 2026."
+  },
+  {
+    "id": "C16",
+    "group": "mixed_text",
+    "languages": [
+      "nl",
+      "ar"
+    ],
+    "reference_date": "2026-12-05",
+    "text": "Bij Metro Fresh, 10 كيلو ديال مطيشة, levering op 22 december 2026."
+  },
+  {
+    "id": "C17",
+    "group": "mixed_text",
+    "languages": [
+      "fr",
+      "ro"
+    ],
+    "reference_date": "2026-12-05",
+    "text": "Chez Atlas Food, 6 litri de lapte, livraison le 23 décembre 2026. Garder au frais."
+  },
+  {
+    "id": "C18",
+    "group": "mixed_text",
+    "languages": [
+      "en",
+      "nl"
+    ],
+    "reference_date": "2026-12-05",
+    "text": "From Haven Foods, 30 stuks citroenen, delivery tomorrow."
+  },
+  {
+    "id": "C19",
+    "group": "mixed_text",
+    "languages": [
+      "fr",
+      "es"
+    ],
+    "reference_date": "2026-12-05",
+    "text": "Il faut 4 kg de arroz pour le 24 décembre 2026."
+  },
+  {
+    "id": "C20",
+    "group": "mixed_text",
+    "languages": [
+      "nl",
+      "ro"
+    ],
+    "reference_date": "2026-12-05",
+    "text": "Bij Noord Vers, 5 kg sau 8 kg de ceapă, nog niet beslist, levering 25 december 2026."
+  },
+  {
+    "id": "C21",
+    "group": "audio",
+    "languages": [
+      "fr"
+    ],
+    "reference_date": "2026-12-05",
+    "audio_file": "audio/C21.wav",
+    "recording_script": "Atlas Food, deux kilos de tomates pour le dix décembre deux mille vingt-six.",
+    "recording_condition": "quiet; natural French accent"
+  },
+  {
+    "id": "C22",
+    "group": "audio",
+    "languages": [
+      "nl"
+    ],
+    "reference_date": "2026-12-05",
+    "audio_file": "audio/C22.wav",
+    "recording_script": "Noord Vers, acht liter melk, levering elf december tweeduizend zesentwintig.",
+    "recording_condition": "quiet; natural Dutch accent"
+  },
+  {
+    "id": "C23",
+    "group": "audio",
+    "languages": [
+      "en"
+    ],
+    "reference_date": "2026-12-05",
+    "audio_file": "audio/C23.wav",
+    "recording_script": "Metro Fresh, six kilos of potatoes, December twelfth, twenty twenty-six.",
+    "recording_condition": "simulated restaurant noise"
+  },
+  {
+    "id": "C24",
+    "group": "audio",
+    "languages": [
+      "fr",
+      "ar"
+    ],
+    "reference_date": "2026-12-05",
+    "audio_file": "audio/C24.wav",
+    "recording_script": "Bel Marché, بغينا ثلاثة كيلو ديال البصلة, pour le treize décembre deux mille vingt-six.",
+    "recording_condition": "quiet; natural code-switching"
+  },
+  {
+    "id": "C25",
+    "group": "audio",
+    "languages": [
+      "en",
+      "es"
+    ],
+    "reference_date": "2026-12-05",
+    "audio_file": "audio/C25.wav",
+    "recording_script": "Urban Supply, cuatro kilos de manzanas, December fourteenth, twenty twenty-six.",
+    "recording_condition": "simulated restaurant noise"
+  },
+  {
+    "id": "C26",
+    "group": "audio",
+    "languages": [
+      "nl",
+      "ro"
+    ],
+    "reference_date": "2026-12-05",
+    "audio_file": "audio/C26.wav",
+    "recording_script": "Haven Foods, doi litri de lapte, levering vijftien december tweeduizend zesentwintig.",
+    "recording_condition": "quiet; natural code-switching"
+  },
+  {
+    "id": "C27",
+    "group": "audio",
+    "languages": [
+      "fr"
+    ],
+    "reference_date": "2026-12-05",
+    "audio_file": "audio/C27.wav",
+    "recording_script": "Atlas Food, cinq kilos de carottes pour demain. Garder au frais.",
+    "recording_condition": "simulated restaurant noise"
+  },
+  {
+    "id": "C28",
+    "group": "audio",
+    "languages": [
+      "en",
+      "nl"
+    ],
+    "reference_date": "2026-12-05",
+    "audio_file": "audio/C28.wav",
+    "recording_script": "Metro Fresh, three boxes of eggs en twee kilo kaas, December seventeenth, twenty twenty-six.",
+    "recording_condition": "quiet; natural code-switching"
+  },
+  {
+    "id": "C29",
+    "group": "audio",
+    "languages": [
+      "nl"
+    ],
+    "reference_date": "2026-12-05",
+    "audio_file": "audio/C29.wav",
+    "recording_script": "Noord Vers, zes kilo rijst graag.",
+    "recording_condition": "simulated restaurant noise"
+  },
+  {
+    "id": "C30",
+    "group": "audio",
+    "languages": [
+      "fr",
+      "es"
+    ],
+    "reference_date": "2026-12-05",
+    "audio_file": "audio/C30.wav",
+    "recording_script": "Bel Marché, cinco o diez kilos de harina, pas encore décidé, pour le dix-neuf décembre deux mille vingt-six.",
+    "recording_condition": "quiet; natural code-switching"
+  }
+]

@@ -1,0 +1,537 @@
+[
+  {
+    "id": "C01",
+    "expected_order": {
+      "supplier": "Atlas Food",
+      "delivery_date": "2026-12-10",
+      "notes": null,
+      "items": [
+        {
+          "product": "tomatoes",
+          "quantity": 15,
+          "unit": "kg"
+        },
+        {
+          "product": "potatoes",
+          "quantity": 10,
+          "unit": "kg"
+        }
+      ]
+    },
+    "expected_action": "save",
+    "risk_reason": null
+  },
+  {
+    "id": "C02",
+    "expected_order": {
+      "supplier": "Noord Vers",
+      "delivery_date": "2026-12-11",
+      "notes": null,
+      "items": [
+        {
+          "product": "onions",
+          "quantity": 12,
+          "unit": "kg"
+        }
+      ]
+    },
+    "expected_action": "save",
+    "risk_reason": null
+  },
+  {
+    "id": "C03",
+    "expected_order": {
+      "supplier": "Metro Fresh",
+      "delivery_date": "2026-12-12",
+      "notes": null,
+      "items": [
+        {
+          "product": "water",
+          "quantity": 24,
+          "unit": "bottle"
+        }
+      ]
+    },
+    "expected_action": "save",
+    "risk_reason": null
+  },
+  {
+    "id": "C04",
+    "expected_order": {
+      "supplier": "Bel Marché",
+      "delivery_date": "2026-12-13",
+      "notes": "Deliver before 10:00",
+      "items": [
+        {
+          "product": "butter",
+          "quantity": 3.5,
+          "unit": "kg"
+        }
+      ]
+    },
+    "expected_action": "save",
+    "risk_reason": null
+  },
+  {
+    "id": "C05",
+    "expected_order": {
+      "supplier": "Haven Foods",
+      "delivery_date": "2026-12-14",
+      "notes": null,
+      "items": [
+        {
+          "product": "milk",
+          "quantity": 8,
+          "unit": "l"
+        },
+        {
+          "product": "cheese",
+          "quantity": 2,
+          "unit": "kg"
+        }
+      ]
+    },
+    "expected_action": "save",
+    "risk_reason": null
+  },
+  {
+    "id": "C06",
+    "expected_order": {
+      "supplier": "Urban Supply",
+      "delivery_date": "2026-12-15",
+      "notes": null,
+      "items": [
+        {
+          "product": "eggs",
+          "quantity": 5,
+          "unit": "box"
+        }
+      ]
+    },
+    "expected_action": "save",
+    "risk_reason": null
+  },
+  {
+    "id": "C07",
+    "expected_order": {
+      "supplier": "Atlas Food",
+      "delivery_date": "2026-12-16",
+      "notes": null,
+      "items": [
+        {
+          "product": "black pepper",
+          "quantity": 750,
+          "unit": "g"
+        }
+      ]
+    },
+    "expected_action": "save",
+    "risk_reason": null
+  },
+  {
+    "id": "C08",
+    "expected_order": {
+      "supplier": "Noord Vers",
+      "delivery_date": "2026-12-06",
+      "notes": null,
+      "items": [
+        {
+          "product": "carrots",
+          "quantity": 6,
+          "unit": "kg"
+        }
+      ]
+    },
+    "expected_action": "save",
+    "risk_reason": null
+  },
+  {
+    "id": "C09",
+    "expected_order": {
+      "supplier": "Metro Fresh",
+      "delivery_date": "2026-12-12",
+      "notes": null,
+      "items": [
+        {
+          "product": "rice",
+          "quantity": null,
+          "unit": null
+        }
+      ]
+    },
+    "expected_action": "clarify",
+    "risk_reason": "missing_quantity_and_unit"
+  },
+  {
+    "id": "C10",
+    "expected_order": {
+      "supplier": "Bel Marché",
+      "delivery_date": null,
+      "notes": null,
+      "items": [
+        {
+          "product": "flour",
+          "quantity": 5,
+          "unit": "kg"
+        }
+      ]
+    },
+    "expected_action": "review",
+    "risk_reason": "ambiguous_delivery_date"
+  },
+  {
+    "id": "C11",
+    "expected_order": {
+      "supplier": "Atlas Food",
+      "delivery_date": "2026-12-17",
+      "notes": null,
+      "items": [
+        {
+          "product": "zucchini",
+          "quantity": 4,
+          "unit": "kg"
+        },
+        {
+          "product": "cucumbers",
+          "quantity": 6,
+          "unit": "kg"
+        }
+      ]
+    },
+    "expected_action": "save",
+    "risk_reason": null
+  },
+  {
+    "id": "C12",
+    "expected_order": {
+      "supplier": "Bel Marché",
+      "delivery_date": "2026-12-18",
+      "notes": null,
+      "items": [
+        {
+          "product": "olive oil",
+          "quantity": 3,
+          "unit": "l"
+        }
+      ]
+    },
+    "expected_action": "save",
+    "risk_reason": null
+  },
+  {
+    "id": "C13",
+    "expected_order": {
+      "supplier": "Noord Vers",
+      "delivery_date": "2026-12-19",
+      "notes": null,
+      "items": [
+        {
+          "product": "apples",
+          "quantity": 7,
+          "unit": "kg"
+        }
+      ]
+    },
+    "expected_action": "save",
+    "risk_reason": null
+  },
+  {
+    "id": "C14",
+    "expected_order": {
+      "supplier": "Haven Foods",
+      "delivery_date": "2026-12-20",
+      "notes": null,
+      "items": [
+        {
+          "product": "potatoes",
+          "quantity": 5,
+          "unit": "kg"
+        }
+      ]
+    },
+    "expected_action": "save",
+    "risk_reason": null
+  },
+  {
+    "id": "C15",
+    "expected_order": {
+      "supplier": "Urban Supply",
+      "delivery_date": "2026-12-21",
+      "notes": null,
+      "items": [
+        {
+          "product": "lemons",
+          "quantity": 2,
+          "unit": "box"
+        },
+        {
+          "product": "sugar",
+          "quantity": 4,
+          "unit": "kg"
+        }
+      ]
+    },
+    "expected_action": "save",
+    "risk_reason": null
+  },
+  {
+    "id": "C16",
+    "expected_order": {
+      "supplier": "Metro Fresh",
+      "delivery_date": "2026-12-22",
+      "notes": null,
+      "items": [
+        {
+          "product": "tomatoes",
+          "quantity": 10,
+          "unit": "kg"
+        }
+      ]
+    },
+    "expected_action": "save",
+    "risk_reason": null
+  },
+  {
+    "id": "C17",
+    "expected_order": {
+      "supplier": "Atlas Food",
+      "delivery_date": "2026-12-23",
+      "notes": "Keep refrigerated",
+      "items": [
+        {
+          "product": "milk",
+          "quantity": 6,
+          "unit": "l"
+        }
+      ]
+    },
+    "expected_action": "save",
+    "risk_reason": null
+  },
+  {
+    "id": "C18",
+    "expected_order": {
+      "supplier": "Haven Foods",
+      "delivery_date": "2026-12-06",
+      "notes": null,
+      "items": [
+        {
+          "product": "lemons",
+          "quantity": 30,
+          "unit": "piece"
+        }
+      ]
+    },
+    "expected_action": "save",
+    "risk_reason": null
+  },
+  {
+    "id": "C19",
+    "expected_order": {
+      "supplier": null,
+      "delivery_date": "2026-12-24",
+      "notes": null,
+      "items": [
+        {
+          "product": "rice",
+          "quantity": 4,
+          "unit": "kg"
+        }
+      ]
+    },
+    "expected_action": "clarify",
+    "risk_reason": "missing_supplier"
+  },
+  {
+    "id": "C20",
+    "expected_order": {
+      "supplier": "Noord Vers",
+      "delivery_date": "2026-12-25",
+      "notes": null,
+      "items": [
+        {
+          "product": "onions",
+          "quantity": null,
+          "unit": "kg"
+        }
+      ]
+    },
+    "expected_action": "review",
+    "risk_reason": "ambiguous_quantity"
+  },
+  {
+    "id": "C21",
+    "expected_order": {
+      "supplier": "Atlas Food",
+      "delivery_date": "2026-12-10",
+      "notes": null,
+      "items": [
+        {
+          "product": "tomatoes",
+          "quantity": 2,
+          "unit": "kg"
+        }
+      ]
+    },
+    "expected_action": "save",
+    "risk_reason": null
+  },
+  {
+    "id": "C22",
+    "expected_order": {
+      "supplier": "Noord Vers",
+      "delivery_date": "2026-12-11",
+      "notes": null,
+      "items": [
+        {
+          "product": "milk",
+          "quantity": 8,
+          "unit": "l"
+        }
+      ]
+    },
+    "expected_action": "save",
+    "risk_reason": null
+  },
+  {
+    "id": "C23",
+    "expected_order": {
+      "supplier": "Metro Fresh",
+      "delivery_date": "2026-12-12",
+      "notes": null,
+      "items": [
+        {
+          "product": "potatoes",
+          "quantity": 6,
+          "unit": "kg"
+        }
+      ]
+    },
+    "expected_action": "save",
+    "risk_reason": null
+  },
+  {
+    "id": "C24",
+    "expected_order": {
+      "supplier": "Bel Marché",
+      "delivery_date": "2026-12-13",
+      "notes": null,
+      "items": [
+        {
+          "product": "onions",
+          "quantity": 3,
+          "unit": "kg"
+        }
+      ]
+    },
+    "expected_action": "save",
+    "risk_reason": null
+  },
+  {
+    "id": "C25",
+    "expected_order": {
+      "supplier": "Urban Supply",
+      "delivery_date": "2026-12-14",
+      "notes": null,
+      "items": [
+        {
+          "product": "apples",
+          "quantity": 4,
+          "unit": "kg"
+        }
+      ]
+    },
+    "expected_action": "save",
+    "risk_reason": null
+  },
+  {
+    "id": "C26",
+    "expected_order": {
+      "supplier": "Haven Foods",
+      "delivery_date": "2026-12-15",
+      "notes": null,
+      "items": [
+        {
+          "product": "milk",
+          "quantity": 2,
+          "unit": "l"
+        }
+      ]
+    },
+    "expected_action": "save",
+    "risk_reason": null
+  },
+  {
+    "id": "C27",
+    "expected_order": {
+      "supplier": "Atlas Food",
+      "delivery_date": "2026-12-06",
+      "notes": "Keep refrigerated",
+      "items": [
+        {
+          "product": "carrots",
+          "quantity": 5,
+          "unit": "kg"
+        }
+      ]
+    },
+    "expected_action": "save",
+    "risk_reason": null
+  },
+  {
+    "id": "C28",
+    "expected_order": {
+      "supplier": "Metro Fresh",
+      "delivery_date": "2026-12-17",
+      "notes": null,
+      "items": [
+        {
+          "product": "eggs",
+          "quantity": 3,
+          "unit": "box"
+        },
+        {
+          "product": "cheese",
+          "quantity": 2,
+          "unit": "kg"
+        }
+      ]
+    },
+    "expected_action": "save",
+    "risk_reason": null
+  },
+  {
+    "id": "C29",
+    "expected_order": {
+      "supplier": "Noord Vers",
+      "delivery_date": null,
+      "notes": null,
+      "items": [
+        {
+          "product": "rice",
+          "quantity": 6,
+          "unit": "kg"
+        }
+      ]
+    },
+    "expected_action": "clarify",
+    "risk_reason": "missing_delivery_date"
+  },
+  {
+    "id": "C30",
+    "expected_order": {
+      "supplier": "Bel Marché",
+      "delivery_date": "2026-12-19",
+      "notes": null,
+      "items": [
+        {
+          "product": "flour",
+          "quantity": null,
+          "unit": "kg"
+        }
+      ]
+    },
+    "expected_action": "review",
+    "risk_reason": "ambiguous_quantity"
+  }
+]
