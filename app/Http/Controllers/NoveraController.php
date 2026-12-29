@@ -8,9 +8,16 @@ use App\Services\OrderProcessingService;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
 use RuntimeException;
+use App\Services\BenchmarkAnalysisService;
 
 class NoveraController extends Controller
 {
+    public function benchmark(BenchmarkAnalysisService $analysis)
+{
+    return view('benchmark.index', [
+        'benchmark' => $analysis->summary(),
+    ]);
+}
     public function __construct(
         private OrderProcessingService $processing
     ) {}

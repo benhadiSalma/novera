@@ -31,4 +31,7 @@ Route::controller(NoveraController::class)->group(function () {
 
     Route::post('/submissions/{submission}/reject', 'reject')
         ->name('submissions.reject');
+
+    Route::get('/benchmark', [NoveraController::class, 'benchmark'])
+    ->name('benchmark');
 });

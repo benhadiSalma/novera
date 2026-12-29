@@ -1,6 +1,6 @@
-
 <!DOCTYPE html>
 <html lang="nl">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -9,7 +9,9 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
 
     <link rel="stylesheet" href="{{ asset('css/novera.css') }}">
 </head>
@@ -24,29 +26,30 @@
 
             <nav class="navigation" aria-label="Hoofdnavigatie">
 
-                <a href="{{ route('dashboard') }}"
-                   class="{{ request()->routeIs('dashboard') ? 'active' : '' }}">
+                <a href="{{ route('dashboard') }}" class="{{ request()->routeIs('dashboard') ? 'active' : '' }}">
                     Overzicht
                 </a>
 
                 <a href="{{ route('submissions.create') }}"
-                   class="{{ request()->routeIs('submissions.create') ? 'active' : '' }}">
+                    class="{{ request()->routeIs('submissions.create') ? 'active' : '' }}">
                     Nieuwe bestelling
                 </a>
 
-                <a href="{{ route('orders.index') }}"
-                   class="{{ request()->routeIs('orders.*') ? 'active' : '' }}">
+                <a href="{{ route('orders.index') }}" class="{{ request()->routeIs('orders.*') ? 'active' : '' }}">
                     Bestellingen
                 </a>
 
                 <a href="{{ route('submissions.index') }}"
-                   class="{{ request()->routeIs('submissions.index', 'submissions.show') ? 'active' : '' }}">
+                    class="{{ request()->routeIs('submissions.index', 'submissions.show') ? 'active' : '' }}">
                     Historiek
                 </a>
 
-                <a href="{{ route('reviews.index') }}"
-                   class="{{ request()->routeIs('reviews.*') ? 'active' : '' }}">
+                <a href="{{ route('reviews.index') }}" class="{{ request()->routeIs('reviews.*') ? 'active' : '' }}">
                     Menselijke controle
+                </a>
+
+                <a href="{{ route('benchmark') }}" class="{{ request()->routeIs('benchmark') ? 'active' : '' }}">
+                    Benchmark
                 </a>
 
             </nav>
@@ -91,4 +94,5 @@
 
     @stack('scripts')
 </body>
+
 </html>
