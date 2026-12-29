@@ -10,7 +10,8 @@ class GeminiService
     public function generate(
         string $instructions,
         string $input,
-        ?array $schema = null
+        ?array $schema = null,
+        array $attachments = []
     ): string {
         $apiKey = config('services.gemini.api_key');
         $model = config('services.gemini.model');
@@ -42,7 +43,8 @@ class GeminiService
                 [
                     'systemInstruction' => [
                         'parts' => [
-                            ['text' => $instructions],
+                            ['text' => $input],
+                            ...$attachments,
                         ],
                     ],
                     'contents' => [
@@ -60,7 +62,7 @@ class GeminiService
         if ($response->failed()) {
             throw new RuntimeException(
                 'Gemini API error: HTTP ' . $response->status()
-                . ' - ' . $response->json('error.message', 'Unknown error')
+                    . ' - ' . $response->json('error.message', 'Unknown error')
             );
         }
 
