@@ -30,14 +30,26 @@ class OrderExtractionService
                 [
                     'type' => 'string',
                     'enum' => [
-                        'kg', 'g', 'l', 'ml',
-                        'piece', 'box', 'bottle', 'bag',
+                        'kg',
+                        'g',
+                        'l',
+                        'ml',
+                        'piece',
+                        'box',
+                        'bottle',
+                        'bag',
                     ],
                 ],
                 ['type' => 'null'],
             ],
         ];
 
+        $order['properties']['notes']['description'] =
+            'Only explicit additional instructions, translated into English. '
+            . 'Never summarize the order. Return null if none exist.';
+
+        $order['properties']['items']['items']['properties']['product']['description'] =
+            'The product name translated into English, regardless of the original language.';
         return [
             'type' => 'object',
             'additionalProperties' => false,
@@ -94,7 +106,7 @@ Return JSON matching the provided schema.
 PROMPT;
     }
 
-   
+
     public function extract(
         string $message,
         string $referenceDate
@@ -189,4 +201,3 @@ PROMPT;
         return $result;
     }
 };
-

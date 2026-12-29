@@ -38,6 +38,21 @@ class GeminiService
             ->acceptJson()
             ->connectTimeout(10)
             ->timeout(config('services.gemini.timeout'))
+            ->retry(
+    3,
+    function (int $attempt) {
+        return $attempt * 1500;
+    },
+    function ($exception) {
+        return $exception instanceof \Illuminate\Http\Client\RequestException
+            && in_array(
+                $exception->response->status(),
+                [502, 503, 504],
+                true
+            );
+    },
+    throw: false
+)
             ->post(
                 rtrim($baseUrl, '/') . "/models/{$model}:generateContent",
                 [
