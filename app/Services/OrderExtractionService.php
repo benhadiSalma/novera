@@ -50,6 +50,12 @@ class OrderExtractionService
 
         $order['properties']['items']['items']['properties']['product']['description'] =
             'The product name translated into English, regardless of the original language.';
+
+        $order['properties']['items']['items']['properties']['quantity']['description'] =
+            'The exact quantity explicitly stated in the message. '
+            . 'Return null if the quantity is ambiguous or undecided. '
+            . 'Never calculate an average or choose between alternatives.';
+            
         return [
             'type' => 'object',
             'additionalProperties' => false,

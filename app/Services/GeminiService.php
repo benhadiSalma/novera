@@ -44,11 +44,14 @@ class GeminiService
         return $attempt * 1500;
     },
     function ($exception) {
-        return $exception instanceof \Illuminate\Http\Client\RequestException
-            && in_array(
-                $exception->response->status(),
-                [502, 503, 504],
-                true
+        return $exception instanceof \Illuminate\Http\Client\ConnectionException
+            || (
+                $exception instanceof \Illuminate\Http\Client\RequestException
+                && in_array(
+                    $exception->response->status(),
+                    [502, 503, 504],
+                    true
+                )
             );
     },
     throw: false
