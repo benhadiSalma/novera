@@ -4,9 +4,9 @@ namespace App\Services;
 
 class BenchmarkAnalysisService
 {
-    public function summary(): array
-    {
-        $path = base_path('benchmark/results/study-v1.jsonl');
+    public function summary(?string $path = null): array
+{
+    $path ??= base_path('benchmark/results/study-v1.jsonl');
 
         $rows = [];
         $invalidLines = 0;
