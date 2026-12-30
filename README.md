@@ -197,9 +197,15 @@ audio-opname.
 
 Hierdoor bleven 29 beschikbare testcases over.
 
-Er waren drie herhalingen per testcase en per AI-agent
-gepland, maar door API-limieten konden niet alle
-uitvoeringen worden voltooid.
+Alle drie geplande herhalingen werden uitgevoerd voor de 29 beschikbare
+testcases en beide AI-agenten. Van de 174 geregistreerde pogingen werden
+170 succesvol voltooid; vier eindigden met een technische API-fout.
+
+Dezelfde invoer, hetzelfde model en dezelfde validatieregels worden gebruikt
+voor beide agenten. De nauwkeurigheid is het percentage correcte velden
+ten opzichte van de referentiegegevens. De mediaan en P90 beschrijven de
+verwerkingstijd. Technische fouten worden apart geteld en uitgesloten van
+de inhoudelijke scores.
 
 ## Benchmark uitvoeren
 
@@ -212,7 +218,7 @@ php artisan novera:benchmark --group=text
 Gecorrigeerde audiobenchmark:
 
 ```bash
-php artisan novera:benchmark-audio --run=study-v1-audio-corrected --limit=18
+php artisan novera:benchmark-audio --run=study-v1-audio-corrected
 ```
 
 De onderzoeksgegevens bevinden zich in `benchmark/results/`.
@@ -232,52 +238,76 @@ analyse wegens verkeerd genummerde audiobestanden.
 
 ## Onderzoeksresultaten
 
-Meetmoment: 30 december 2026.
+Meetstand: 30 december 2026.
 
-- 60 uitgevoerde testpogingen.
-- 58 succesvol voltooide uitvoeringen.
-- 2 technische fouten door API-limieten.
-- 28 volledig vergelijkbare testcases in de eerste herhaling.
+- 174 geregistreerde benchmarkpogingen (120 tekst, 54 audio).
+- 170 succesvolle uitvoeringen (85 per agent).
+- 4 technische API-fouten (drie HTTP 429 en één HTTP 503).
+- 97,70% van de pogingen succesvol uitgevoerd.
 
-### Nauwkeurigheid
+### Veldnauwkeurigheid
 
-| Categorie | Light | Advanced |
+Onderstaande cijfers omvatten alle succesvolle uitvoeringen uit drie
+herhalingen.
+
+| Meetcriterium | Light | Advanced |
 |---|---:|---:|
-| Standaardtekst | 98,48% | 96,97% |
-| Meertalige tekst | 95,45% | 95,45% |
-| Alle tekstberichten | 96,97% | 96,21% |
-| Audio | 78,43% | 76,47% |
+| Standaardtekst (doel: 95%) | 98,48% | 96,88% |
+| Meertalige tekst (doel: 85%) | 95,45% | 95,45% |
+| Alle tekstberichten | 96,97% | 96,15% |
+| Audio | 75,47% | 75,76% |
+
+Beide agenten behalen de vooropgestelde tekstnauwkeurigheid.
+Op dezelfde 24 succesvol voltooide audioparen is de veldnauwkeurigheid
+voor beide agenten 75,82%. De extra AI-analyse leidt in deze dataset
+niet tot een aantoonbare algemene verbetering van de nauwkeurigheid.
 
 ### Verwerkingstijd
 
 | Meetcriterium | Light | Advanced |
 |---|---:|---:|
-| Mediaan tekst | 1,41 s | 5,25 s |
-| P90 tekst | 2,04 s | 68,39 s |
-| Mediaan audio | 4,24 s | 6,86 s |
-| P90 audio | 6,98 s | 128,69 s |
+| Mediaan tekst | 2,63 s | 6,10 s |
+| P90 tekst | 11,93 s | 68,03 s |
+| Mediaan audio | 7,27 s | 11,72 s |
+| P90 audio | 14,18 s | 39,12 s |
+
+Light behaalt op alle succesvolle uitvoeringen de mediane richtwaarden
+van 5 seconden voor tekst en 10 seconden voor audio. Advanced behaalt deze
+niet. De P90-waarden overschrijden de richtwaarden bij beide agenten.
 
 ### Risicodetectie
 
-Beide agenten blokkeerden alle vijf beoordeelbare
-risicobestellingen tijdens de eerste herhaling.
+| Meetcriterium | Light | Advanced |
+|---|---:|---:|
+| Exacte actiebeslissingen | 81/85 | 81/85 |
+| Unieke risicocases geblokkeerd | 6/6 | 6/6 |
+| Succesvolle risicopogingen geblokkeerd | 18/18 | 17/17 |
+| Automatisch opgeslagen vooraf bepaalde risicocases | 0 | 0 |
+| Onnodige controles | 0 | 1 |
 
-Voor de zesde risicobestelling was nog geen volledige
-vergelijking beschikbaar.
+Alle 35 succesvol uitgevoerde risicopogingen werden ter menselijke controle
+of verduidelijking aangeboden. Eén risicopoging eindigde met een technische
+API-fout. Dit resultaat garandeert niet dat andere automatisch opgeslagen
+bestellingen altijd inhoudelijk correct zijn.
 
 ### Manuele verwerking versus AI
 
-De vergelijking omvat 28 gemeenschappelijke testcases.
+De vergelijking omvat 28 gemeenschappelijke testcases uit de eerste
+herhaling, met gerapporteerde chronometertijden en gemeten menselijke
+controle van gesignaleerde bestellingen.
 
 | Meetcriterium | Manueel | Light | Advanced |
 |---|---:|---:|---:|
-| Verwerkingstijd | 1648 s | 151,12 s | 651,10 s |
-| Menselijke controle | - | 90 s | 87 s |
-| Totale tijd | 1648 s | 241,12 s | 738,10 s |
-| Tijdswinst | - | 85,37% | 55,21% |
+| Verwerkingstijd | 1.648 s | 151,12 s | 651,10 s |
+| Menselijke controle | — | 90 s | 87 s |
+| Totale tijd | 1.648 s | 241,12 s | 738,10 s |
+| Indicatieve tijdswinst | — | 85,37% | 55,21% |
 
-Beide agenten behalen binnen deze simulatie de
-vooropgestelde doelstelling van minimaal 30% tijdswinst.
+Beide agenten behalen binnen deze simulatie de vooropgestelde doelstelling
+van minimaal 30% tijdswinst. De berekening houdt geen rekening met de
+wachttijd op antwoorden van leveranciers of systematische nacontrole van
+automatisch opgeslagen bestellingen. De kwaliteit van de volledig manuele
+uitvoer kon niet onafhankelijk worden nagekeken.
 
 ## Geautomatiseerde tests
 
@@ -314,8 +344,9 @@ Novera toont aan dat AI kan worden ingezet om meertalige
 leveranciersbestellingen om te zetten naar gestructureerde
 databasegegevens.
 
-Binnen de beschikbare resultaten is Novera Light sneller
-en minstens even nauwkeurig als Novera Advanced.
+Binnen de beschikbare resultaten is Novera Light sneller.
+De tekstnauwkeurigheid ligt bij Light iets hoger, terwijl de
+audioscores van beide agenten op gepaarde uitvoeringen gelijk zijn.
 
 De aanvullende AI-analyse leidt dus niet automatisch
 tot betere resultaten.
@@ -326,7 +357,7 @@ berichten.
 
 ## Beperkingen
 
-- Niet alle geplande herhalingen konden worden uitgevoerd.
+- Vier benchmarkuitvoeringen eindigden met een technische API-fout.
 - De steekproef is beperkt en bestaat uit fictieve gegevens.
 - De manuele vergelijking werd uitgevoerd met één tester.
 - Herhaalde testcases kunnen een leereffect veroorzaken.
@@ -354,8 +385,8 @@ een indicatie binnen deze onderzoekssituatie.
 
 ## Bronnen
 
-- [Laravel – Validation](https://laravel.com/php/docs/validation)
-- [Laravel – Database Testing](https://laravel.com/php/docs/database-testing)
+- [Laravel – Validation](https://laravel.com/docs/validation)
+- [Laravel – Database Testing](https://laravel.com/docs/database-testing)
 - [Google – Structured Outputs](https://ai.google.dev/gemini-api/docs/structured-output)
 - [Google – Audio Understanding](https://ai.google.dev/gemini-api/docs/audio)
 - [Google – Rate Limits](https://ai.google.dev/gemini-api/docs/rate-limits)
@@ -376,6 +407,7 @@ geregistreerde benchmarkgegevens en de opgenomen
 chronometrages.
 
 Geselecteerde gespreksfragmenten: [AI-logboek](docs/ai-logboek.md).
+
 ## Auteur
 
 Salma Benhadi  

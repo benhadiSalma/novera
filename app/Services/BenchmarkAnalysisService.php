@@ -60,7 +60,6 @@ class BenchmarkAnalysisService
                     $completed,
                     fn ($row) =>
                         $row['agent'] === $agent
-                        && $row['repeat'] === 1
                         && in_array($row['group'], $types, true)
                 );
 

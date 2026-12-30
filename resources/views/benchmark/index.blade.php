@@ -4,16 +4,16 @@
 
 @section('content')
 
-@inject('humanComparisonService', 'App\Services\HumanComparisonService')
+    @inject('humanComparisonService', 'App\Services\HumanComparisonService')
     @php
 
-    $comparison = $humanComparisonService->summary();
-    
+        $comparison = $humanComparisonService->summary();
+
         $groups = [
-            'text' => ['Alle tekstberichten', 20, null],
-            'standard' => ['Standaard tekstberichten', 10, 95],
-            'mixed' => ['Meertalige tekstberichten', 10, 85],
-            'audio' => ['Spraakopnames', 9, null],
+            'text' => ['Alle tekstberichten', 60, null],
+            'standard' => ['Standaard tekstberichten', 30, 95],
+            'mixed' => ['Meertalige tekstberichten', 30, 85],
+            'audio' => ['Spraakopnames', 27, null],
         ];
         $eligibleTests = 29 * 2 * 3;
 
@@ -67,11 +67,9 @@
         <div class="section-heading">
             <h2 class="section-title">Onderzoeksvoortgang.</h2>
 
-            <span class="benchmark-label">
-                {{ $benchmark['completed'] < $eligibleTests
+            {{ $benchmark['total'] < $benchmark['planned']
         ? 'Voorlopige resultaten'
-        : 'Alle tests voltooid' }}
-            </span>
+        : 'Alle geplande uitvoeringen geregistreerd' }}
         </div>
 
         <div class="benchmark-track">
@@ -80,18 +78,9 @@
         </div>
 
         <p class="benchmark-muted">
-            Het oorspronkelijke onderzoeksplan omvatte 30 testcases
-            en 180 uitvoeringen. Testcase C24 werd uitgesloten wegens
-            een ontbrekende audio-opname. Hierdoor blijven 29 testcases
-            en 174 geplande uitvoeringen over.
-        </p>
-
-        <p class="benchmark-muted">
-            De onderstaande resultaten zijn gebaseerd op de succesvol
-            voltooide uitvoeringen van de eerste testherhaling.
-            Bij spraakopnames is de transcriptietijd inbegrepen.
-            Technische fouten en API-limieten worden afzonderlijk
-            geregistreerd.
+            De onderstaande vergelijking omvat alle succesvol
+            voltooide uitvoeringen uit drie testherhalingen.
+            Technische fouten worden afzonderlijk geregistreerd.
         </p>
 
     </section>
@@ -221,123 +210,123 @@
 
     <section class="panel benchmark-group">
 
-    <div class="section-heading">
-        <h2 class="section-title">Mens versus AI.</h2>
+        <div class="section-heading">
+            <h2 class="section-title">Mens versus AI.</h2>
 
-        <span class="benchmark-label">
-            Doelstelling: 30% tijdswinst
-        </span>
-    </div>
+            <span class="benchmark-label">
+                Doelstelling: 30% tijdswinst
+            </span>
+        </div>
 
-    <p class="benchmark-muted">
-        Vergelijking op basis van {{ $comparison['count'] }}
-        gemeenschappelijke testcases, inclusief gemeten
-        menselijke controle van gesignaleerde bestellingen.
-    </p>
+        <p class="benchmark-muted">
+            Vergelijking op basis van {{ $comparison['count'] }}
+            gemeenschappelijke testcases, inclusief gemeten
+            menselijke controle van gesignaleerde bestellingen.
+        </p>
 
-    @if ($comparison['count'] > 0)
+        @if ($comparison['count'] > 0)
 
-        <div class="benchmark-agent-grid">
+            <div class="benchmark-agent-grid">
 
-            @foreach (['light', 'advanced'] as $agent)
+                @foreach (['light', 'advanced'] as $agent)
 
-                <article class="benchmark-agent">
+                    <article class="benchmark-agent">
 
-                    <h3>Novera {{ ucfirst($agent) }}</h3>
+                        <h3>Novera {{ ucfirst($agent) }}</h3>
 
-                    <span class="benchmark-muted">
-                        Tijdswinst
-                    </span>
+                        <span class="benchmark-muted">
+                            Tijdswinst
+                        </span>
 
-                    <div class="benchmark-percentage">
-                        {{ $format(
-                            $comparison[$agent]['time_saved_percent'],
-                            '%'
-                        ) }}
-                    </div>
-
-                    <div class="benchmark-track">
-                        <div class="benchmark-fill {{ $agent }}"
-                             style="width: {{ max(0, min(100, $comparison[$agent]['time_saved_percent'])) }}%">
+                        <div class="benchmark-percentage">
+                            {{ $format(
+                        $comparison[$agent]['time_saved_percent'],
+                        '%'
+                    ) }}
                         </div>
-                    </div>
 
-                    <p class="benchmark-muted">
-                        {{ $comparison[$agent]['time_saved_percent'] >= 30
-                            ? 'Doelstelling behaald'
-                            : 'Doelstelling niet behaald' }}
-                    </p>
+                        <div class="benchmark-track">
+                            <div class="benchmark-fill {{ $agent }}"
+                                style="width: {{ max(0, min(100, $comparison[$agent]['time_saved_percent'])) }}%">
+                            </div>
+                        </div>
 
-                </article>
+                        <p class="benchmark-muted">
+                            {{ $comparison[$agent]['time_saved_percent'] >= 30
+                        ? 'Doelstelling behaald'
+                        : 'Doelstelling niet behaald' }}
+                        </p>
 
-            @endforeach
+                    </article>
 
-        </div>
+                @endforeach
 
-        <div class="benchmark-table-wrapper">
+            </div>
 
-            <table class="benchmark-table">
+            <div class="benchmark-table-wrapper">
 
-                <thead>
-                    <tr>
-                        <th>Meetcriterium</th>
-                        <th>Manueel</th>
-                        <th>Light</th>
-                        <th>Advanced</th>
-                    </tr>
-                </thead>
+                <table class="benchmark-table">
 
-                <tbody>
+                    <thead>
+                        <tr>
+                            <th>Meetcriterium</th>
+                            <th>Manueel</th>
+                            <th>Light</th>
+                            <th>Advanced</th>
+                        </tr>
+                    </thead>
 
-                    <tr>
-                        <td>Verwerkingstijd</td>
-                        <td>{{ $format($comparison['manual_seconds'], ' s') }}</td>
-                        <td>{{ $format($comparison['light']['ai_seconds'], ' s') }}</td>
-                        <td>{{ $format($comparison['advanced']['ai_seconds'], ' s') }}</td>
-                    </tr>
+                    <tbody>
 
-                    <tr>
-                        <td>Menselijke controle</td>
-                        <td>—</td>
-                        <td>{{ $format($comparison['light']['review_seconds'], ' s') }}</td>
-                        <td>{{ $format($comparison['advanced']['review_seconds'], ' s') }}</td>
-                    </tr>
+                        <tr>
+                            <td>Verwerkingstijd</td>
+                            <td>{{ $format($comparison['manual_seconds'], ' s') }}</td>
+                            <td>{{ $format($comparison['light']['ai_seconds'], ' s') }}</td>
+                            <td>{{ $format($comparison['advanced']['ai_seconds'], ' s') }}</td>
+                        </tr>
 
-                    <tr>
-                        <td><strong>Totale tijd</strong></td>
-                        <td>{{ $format($comparison['manual_seconds'], ' s') }}</td>
-                        <td>{{ $format($comparison['light']['total_seconds'], ' s') }}</td>
-                        <td>{{ $format($comparison['advanced']['total_seconds'], ' s') }}</td>
-                    </tr>
+                        <tr>
+                            <td>Menselijke controle</td>
+                            <td>—</td>
+                            <td>{{ $format($comparison['light']['review_seconds'], ' s') }}</td>
+                            <td>{{ $format($comparison['advanced']['review_seconds'], ' s') }}</td>
+                        </tr>
 
-                    <tr>
-                        <td>Tijdswinst</td>
-                        <td>—</td>
-                        <td>{{ $format($comparison['light']['time_saved_percent'], '%') }}</td>
-                        <td>{{ $format($comparison['advanced']['time_saved_percent'], '%') }}</td>
-                    </tr>
+                        <tr>
+                            <td><strong>Totale tijd</strong></td>
+                            <td>{{ $format($comparison['manual_seconds'], ' s') }}</td>
+                            <td>{{ $format($comparison['light']['total_seconds'], ' s') }}</td>
+                            <td>{{ $format($comparison['advanced']['total_seconds'], ' s') }}</td>
+                        </tr>
 
-                </tbody>
+                        <tr>
+                            <td>Tijdswinst</td>
+                            <td>—</td>
+                            <td>{{ $format($comparison['light']['time_saved_percent'], '%') }}</td>
+                            <td>{{ $format($comparison['advanced']['time_saved_percent'], '%') }}</td>
+                        </tr>
 
-            </table>
+                    </tbody>
 
-        </div>
+                </table>
 
-        <p class="benchmark-muted">
-            De resultaten zijn gebaseerd op een simulatie met
-            één tester. Wachttijden voor leveranciers en controle
-            van automatisch opgeslagen bestellingen zijn niet
-            inbegrepen.
-        </p>
+            </div>
 
-    @else
+            <p class="benchmark-muted">
+                De resultaten zijn gebaseerd op een simulatie met
+                één tester. Wachttijden voor leveranciers en controle
+                van automatisch opgeslagen bestellingen zijn niet
+                inbegrepen.
+            </p>
 
-        <p class="benchmark-muted">
-            Nog onvoldoende vergelijkbare onderzoeksgegevens.
-        </p>
+        @else
 
-    @endif
+            <p class="benchmark-muted">
+                Nog onvoldoende vergelijkbare onderzoeksgegevens.
+            </p>
 
-</section>
+        @endif
+
+    </section>
 
 @endsection
