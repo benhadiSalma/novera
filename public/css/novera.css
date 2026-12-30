@@ -1016,3 +1016,38 @@ td {
         flex-wrap: wrap;
     }
 }
+.microphone-zone {
+    margin-top: 24px;
+    padding: 28px;
+    border: 1px solid #e8dfdd;
+    border-radius: 8px;
+    background: #fbf8f6;
+}
+
+.microphone-zone h3 {
+    color: #70263c;
+    font-family: Georgia, serif;
+    font-size: 24px;
+}
+
+.microphone-zone p {
+    color: #827477;
+    font-size: 15px;
+}
+
+.microphone-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 20px 0;
+}
+
+.microphone-zone audio {
+    width: 100%;
+    margin-top: 15px;
+}
+
+.microphone-zone button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}

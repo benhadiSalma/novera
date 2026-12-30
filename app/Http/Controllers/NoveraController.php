@@ -49,6 +49,7 @@ class NoveraController extends Controller
     }
 
     public function store(Request $request)
+
     {
         // Allow longer AI processing for local development.
         set_time_limit(600);

@@ -1,58 +1,188 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Novera
+### Meertalige AI-gestuurde bestelverwerking
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Novera is een Laravel-webapplicatie die meertalige tekstberichten
+en spraakopnames omzet naar gestructureerde bestellingen.
 
-## About Laravel
+Het project onderzoekt hoe verschillende AI-agentconfiguraties
+de nauwkeurigheid, verwerkingstijd en betrouwbaarheid van
+automatische bestelverwerking beïnvloeden.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## Functionaliteiten
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+- Verwerking van meertalige tekstberichten.
+- Transcriptie van audiobestanden.
+- Automatische extractie van bestelgegevens.
+- Validatie van leveranciers, producten, hoeveelheden en eenheden.
+- Detectie van ontbrekende en dubbelzinnige gegevens.
+- Menselijke controle en goedkeuring.
+- Opslag van gevalideerde bestellingen.
+- Historiek van AI-verwerkingen.
+- Benchmarkdashboard met vergelijkende statistieken.
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+## AI-agenten
 
-## Learning Laravel
+### Novera Light
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+Voert één AI-analyse uit, gevolgd door automatische validatie.
+Deze agent richt zich voornamelijk op snelheid en efficiëntie.
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+### Novera Advanced
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+Voert een initiële analyse en een aanvullende AI-controle uit.
+Deze agent richt zich op foutdetectie en correctie.
 
-## Agentic Development
+Beide agenten gebruiken hetzelfde Gemini-model om de
+agentconfiguraties zo vergelijkbaar mogelijk te houden.
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+## Technologieën
+
+| Technologie | Toepassing |
+|---|---|
+| Laravel 13 | Backend en applicatiestructuur |
+| PHP 8.4 | Programmeertaal |
+| Blade | Gebruikersinterface |
+| CSS | Eigen visueel ontwerp |
+| JavaScript | Interactie |
+| SQLite | Database |
+| Gemini API | AI-extractie en transcriptie |
+| PHPUnit | Geautomatiseerde tests |
+| FFmpeg | Conversie van audiobestanden |
+| Git en GitHub | Versiebeheer |
+
+## Installatie
+
+Clone de repository:
 
 ```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
+git clone https://github.com/benhadiSalma/novera.git
+cd novera
+composer install
+npm install
+npm run build
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+Maak een lokaal `.env`-bestand aan op basis van `.env.example`.
 
-## Contributing
+Voor Windows:
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+```cmd
+if not exist .env copy .env.example .env
+php artisan key:generate
+if not exist database\database.sqlite type nul > database\database.sqlite
+php artisan migrate
+```
 
-## Code of Conduct
+Voeg een geldige Gemini API-sleutel toe aan het persoonlijke
+`.env`-bestand.
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+API-sleutels mogen nooit in GitHub worden gepubliceerd.
 
-## Security Vulnerabilities
+Start de applicatie:
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+```bash
+php artisan serve
+```
 
-## License
+De applicatie is beschikbaar op:
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+http://127.0.0.1:8000
+
+## Projectstructuur
+
+- `app/Models` — Databasemodellen.
+- `app/Services` — AI-integratie, validatie en verwerking.
+- `app/Http/Controllers` — Applicatielogica en HTTP-verzoeken.
+- `app/Console/Commands` — Benchmarkcommando.
+- `resources/views` — Blade-templates.
+- `public/css` — Eigen CSS-stijlen.
+- `dataset` — Onderzoeksdataset.
+- `schemas` — JSON-schema voor bestelgegevens.
+- `tests` — Geautomatiseerde tests.
+- `benchmark/results` — Onderzoeksresultaten.
+- `docs` — Projectdocumentatie.
+
+## Geautomatiseerde tests
+
+```bash
+php artisan test
+```
+
+Resultaten van de testuitvoering:
+
+- 21 geslaagde tests.
+- 90 assertions.
+- Geen gefaalde tests.
+
+De tests controleren onder andere validatie, AI-verwerking,
+menselijke goedkeuring, technische fouten en benchmarkberekeningen.
+
+## Benchmark
+
+De geplande evaluatie omvat 30 testgevallen,
+2 AI-agenten en 3 herhalingen.
+
+Dit resulteert in 180 geplande uitvoeringen.
+
+```bash
+php artisan novera:benchmark --group=text
+php artisan novera:benchmark --group=audio
+```
+
+Voor audiotests moeten de vereiste audiobestanden aanwezig zijn.
+
+De benchmarkresultaten worden opgeslagen in JSONL-formaat
+en weergegeven op het benchmarkdashboard.
+
+## Voorlopige onderzoeksresultaten
+
+De eerste volledige herhaling van de twintig tekstgevallen
+leverde de volgende resultaten op:
+
+| Meetcriterium | Light | Advanced |
+|---|---:|---:|
+| Nauwkeurigheid standaardteksten | 98,48% | 96,97% |
+| Nauwkeurigheid meertalige teksten | 95,45% | 95,45% |
+| Algemene tekstnauwkeurigheid | 96,97% | 96,21% |
+| Mediane verwerkingstijd | 1,41 s | 5,25 s |
+| P90-verwerkingstijd | 2,04 s | 68,39 s |
+| Correcte beslissingen | 19/20 | 19/20 |
+| Geblokkeerde risicobestellingen | 4/4 | 4/4 |
+
+De resultaten zijn voorlopig. De aanvullende herhalingen
+en audio-evaluatie zijn nog niet volledig afgerond.
+
+De gemelde manuele verwerkingstijden worden gebruikt als
+vergelijkingsbasis. De kwaliteit van de manuele invoer en de duur
+van de menselijke AI-nacontrole werden nog niet afzonderlijk
+gevalideerd.
+
+## Beperkingen
+
+- Afhankelijkheid van externe AI-diensten.
+- API-limieten en wisselende responstijden.
+- Beperkte onderzoeksdataset.
+- Mogelijke interpretatieverschillen bij meertalige berichten.
+- Menselijke controle blijft noodzakelijk bij onzekere gegevens.
+
+## Bronnen en hulpmiddelen
+
+- Laravel: https://laravel.com/docs
+- PHP: https://www.php.net/docs.php
+- Gemini API: https://ai.google.dev/gemini-api/docs
+- SQLite: https://www.sqlite.org/docs.html
+- PHPUnit: https://phpunit.de/documentation.html
+- FFmpeg: https://ffmpeg.org/documentation.html
+- Git: https://git-scm.com/doc
+- ChatGPT: ondersteuning bij ontwikkeling, debugging,
+  testimplementatie en documentatie.
+
+## Auteur
+
+Salma Benhadi
+
+Graduaat Programmeren
+
+Erasmushogeschool Brussel
+
+Academiejaar 2026–2027

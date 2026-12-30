@@ -1,0 +1,23 @@
+{
+    "model": "gemini-3.1-flash-lite",
+    "timeout": 60,
+    "repetitions": 3,
+    "dataset_size": 30,
+    "excluded_cases": [
+        "C30"
+    ],
+    "planned_executions": 54,
+    "file_hashes": {
+        "dataset\/orders.json": "a9928ac2ba8caee9b5ac591c005800eb4ccb0f02249ef0ab4a3a65b3d66ef327",
+        "dataset\/ground_truth.json": "278f7f21cb1dcb78ac6a3ee5bf04cd24dce56d30c73d4e7b7d5922b3eb41c060",
+        "schemas\/order.schema.json": "d9e87573894b8e9d71ad4100f2d0e8f41e57bad94dfe333caee7e8bcac2374d6",
+        "app\/Services\/GeminiService.php": "a14baac03c78b7278c8f812d17d46c0a9818b95b784fb34672ccdfe4561086d7",
+        "app\/Services\/TranscriptionService.php": "5753e4f285d0698dcc6d69a60fd44d26bf58dd8d550d09020c2eb8e9a6891610",
+        "app\/Services\/OrderExtractionService.php": "8350f801a5bc134d513c0adb1d05a4a561fc6325fef90f27b9ecfb07966d420b",
+        "app\/Services\/OrderValidationService.php": "a03efc70bd093c85c312c64edf629a1451e31dedab142691f2c416baac3f48a2",
+        "app\/Services\/Agents\/LightAgent.php": "afe67be29bfe86ea3edaee1e8b2f4438447ecaab32baeec7fdbb23f74c638d46",
+        "app\/Services\/Agents\/AdvancedAgent.php": "cf992d7ee73c9829c2d1fee80ece6e0e0efe6f0907389c3c3792bd5994ddb8b9",
+        "app\/Console\/Commands\/BenchmarkOrders.php": "8b7c9bffcd39725b4cd29a1ffaa704a44637f6831999b326da1de5a1bfab6828",
+        "app\/Console\/Commands\/BenchmarkAudioOrders.php": "509b8f06b7bd59db426d1ec5582cfd6c8061407dd1f77b49c5f99ba7485cc571"
+    }
+}

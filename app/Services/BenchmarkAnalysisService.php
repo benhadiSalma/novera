@@ -6,22 +6,39 @@ class BenchmarkAnalysisService
 {
     public function summary(?string $path = null): array
 {
-    $path ??= base_path('benchmark/results/study-v1.jsonl');
+    $paths = $path !== null
+        ? [$path]
+        : [
+            base_path('benchmark/results/study-v1.jsonl'),
+            base_path('benchmark/results/study-v1-audio-corrected.jsonl'),
+        ];
 
-        $rows = [];
-        $invalidLines = 0;
+    $rows = [];
+    $invalidLines = 0;
 
-        if (is_file($path)) {
-            foreach (file($path, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES) as $line) {
-                $row = json_decode($line, true);
+    foreach ($paths as $source) {
+        if (!is_file($source)) {
+            continue;
+        }
 
-                if (is_array($row)) {
-                    $rows[] = $row;
-                } else {
-                    $invalidLines++;
-                }
+        foreach (
+            file($source, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES)
+            as $line
+        ) {
+            $row = json_decode($line, true);
+
+            if (is_array($row)) {
+                $rows[] = $row;
+            } else {
+                $invalidLines++;
             }
         }
+    }
+
+    $completed = array_filter(
+        $rows,
+        fn ($row) => $row['status'] === 'completed'
+    );
 
         $completed = array_filter(
             $rows,
